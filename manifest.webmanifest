@@ -1,0 +1,19 @@
+{
+  "name": "知屿 · AI 智能笔记",
+  "short_name": "知屿",
+  "description": "本地优先的 AI 智能笔记与知识整理工具",
+  "lang": "zh-CN",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f4f1e8",
+  "theme_color": "#183e3a",
+  "icons": [
+    {
+      "src": "./assets/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
