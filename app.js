@@ -3,6 +3,8 @@
 
   const STORAGE_KEY = "zhiyu-notes-v1";
   const PREFS_KEY = "zhiyu-prefs-v1";
+  const SEED_VERSION_KEY = "zhiyu-seed-version-v1";
+  const SEED_VERSION = "2026-12-14-16s-lesson-v1";
   const MINUTE = 60 * 1000;
   const HOUR = 60 * MINUTE;
   const DAY = 24 * HOUR;
@@ -184,16 +186,157 @@
   }
 
   function createSeedNotes() {
-    return [];
+    const now = Date.now();
+    return [
+      {
+        id: "note-16s-course-overview",
+        title: "16S rRNA 扩增子分析：从文献到可复现工作流",
+        content: `## 本节课要解决的问题
+
+16S rRNA 基因扩增子分析不能只停留在“把 ASV 表跑出几张图”。完整工作流应从实验与测序背景开始，经过质量控制、组成变化分析、统计检验、可视化，最后形成有证据边界的研究结论。
+
+## 推荐的资料栈
+
+- Fierer 2025 污染与低生物量样本指南：用于判断阴性对照、空白污染和候选污染 ASV。
+- STREAMS / STORMS：用于规范微生物组研究设计、分析过程和结果报告。
+- 动物科学 16S 最佳实践：用于理解宿主相关样本的前处理与解释边界。
+- Nearing 等差异丰度比较研究：提醒不同归一化和检验方法可能给出不同结果，差异丰度结论需要方法与敏感性分析支持。
+- microeco Nature Protocols 与官方教程：用于落实 R 中的群落组成、多样性、差异分析、网络和环境关联等工作流。
+
+官方代码与教程：
+
+- [microeco](https://github.com/ChiLiuBio/microeco)
+- [microeco tutorial](https://github.com/ChiLiuBio/microeco_tutorial)
+- [在线教程](https://chiliubio.github.io/microeco_tutorial/)
+
+## 建议的分析顺序
+
+1. **固定分析对象与元数据**：确认样本分组、批次、宿主、环境变量、测序区域和生物学重复。
+2. **读取与核对数据**：检查 ASV/OTU 表、分类表、代表序列、样本元数据和样本名的一致性。
+3. **预处理与质量控制**：记录合并、去噪、去嵌合、去宿主和过滤规则；保留每一步的样本量与 ASV 数。
+4. **数据探索**：观察测序深度、稀疏曲线、组成、Alpha 多样性和 Beta 多样性，不先根据显著性挑选结果。
+5. **统计检验**：按研究设计选择模型，并同时报告效应量、不确定性、样本量和多重比较方法。
+6. **差异丰度与关联分析**：先写明归一化、零值处理和检验方法；对关键结果做敏感性分析，避免把相关关系解释为因果。
+7. **可复现输出**：保存脚本、参数、软件版本、运行日志、表格、图件和最终结论。
+
+## 结论边界
+
+- 16S 扩增子通常提供相对丰度信息，不能直接等同于绝对生物量。
+- 不同分类数据库和分类置信度会影响物种注释。
+- 差异丰度结果取决于归一化和统计模型，不能只报告 P 值。
+- 网络共现关系不是直接的生态相互作用。
+- 单次实验、少量样本或存在强批次效应时，应限制结论范围。`,
+        tags: ["16S rRNA", "微生态", "分析流程", "文献阅读"],
+        createdAt: now - 3 * DAY,
+        updatedAt: now - 18 * MINUTE,
+        favorite: true,
+        trashed: false
+      },
+      {
+        id: "note-microeco-project-workflow",
+        title: "microeco 分析项目：Skill、输入与输出契约",
+        content: `## 项目目标
+
+在现有 16S ASV 项目中调用 microeco 分析能力，完成数据预处理、探索分析、统计分析和可视化，并给出有证据支持的研究结论。
+
+## 已形成的 Skill
+
+完整技能目录：
+
+**C:\\Users\\admin\\.codex\\skills\\microeco-amplicon-analysis**
+
+技能不是单纯给出一段示例代码，而是把官方文档、工作流、结论规范、可执行 R 脚本和输出要求放在同一个目录中，运行时可直接访问。
+
+## 输出契约
+
+一次完整分析至少应留下：
+
+- analysis_report.md：方法、结果、图表解释和限制。
+- conclusions.md：逐条列出结论、证据、不确定性及适用范围。
+- tables/：质控、Alpha/Beta 多样性、差异丰度、环境关联等结果表。
+- figures/：实际生成的组成图、排序图、差异丰度和关联图。
+- run_log.txt 与环境信息：记录命令、参数、软件版本和运行状态。
+- references/source 文件或官方文档副本：说明方法依据和版本。
+
+## 可复现原则
+
+1. 原始数据只读，清洗结果另存。
+2. 每个关键图都能追溯到对应表格、模型和参数。
+3. 统一保存随机种子、软件版本和依赖信息。
+4. 分析结论只引用实际运行得到的证据。
+5. 方法、图和结论不一致时，先修复证据链，不直接润色文字。
+
+## 我对工作流的新理解
+
+“让 AI 分析数据”不等于把数据交给模型后接受一段自然语言结论。真正可用的项目需要有明确的输入、可执行的代码、可检查的中间产物、可复现的日志，以及能回到证据的最终报告。`,
+        tags: ["microeco", "16S rRNA", "Codex Skill", "可复现分析"],
+        createdAt: now - 2 * DAY,
+        updatedAt: now - 12 * MINUTE,
+        favorite: true,
+        trashed: false
+      },
+      {
+        id: "note-html-report-project-audit",
+        title: "HTML 报告与独立项目审核：如何检查证据链",
+        content: `## 离线 HTML 报告
+
+分析结果被渲染成一个可离线浏览的 HTML 报告，包含三个主要页面：
+
+1. **分析报告**：方法、结果和图表。
+2. **结论与证据**：每条结论对应的统计结果和证据来源。
+3. **复现核对**：运行命令、参数、版本、日志和文件清单。
+
+报告支持目录导航、表格滚动、图片点击放大，并针对桌面和手机布局进行调整。学习记录中验证了 360、736 和 1440 像素宽度，确认页面与图片加载正常。
+
+报告更新命令：
+
+    python scripts/render_report_html.py
+
+## 为什么要做独立审核
+
+生成报告后，不应由负责分析的同一流程直接宣布“结果正确”。更可靠的做法是启动一个独立的只读审核过程，分别检查：
+
+- 代码与统计流程是否一致。
+- 报告中的数字能否追溯到表格和模型。
+- 图表是否与数据、分组和误差线定义一致。
+- 结论是否超出实验设计允许的范围。
+- 复现记录是否足以重跑分析。
+- HTML 页面能否离线打开，导航、表格和图片是否正常。
+
+## 审核输出方式
+
+审核代理不直接修改项目文件，而是按严重程度整理可执行建议。这样可以把“发现问题和修改问题”分开，避免修改过程中丢失原始证据。
+
+## 本节课最重要的收获
+
+- 报告不是分析的终点，而是证据链的展示界面。
+- 可视化必须能回到数据表和统计模型。
+- 可复现信息应与结论同等重要。
+- AI 适合生成、检查和串联流程，但最终结论仍要由数据和方法约束。`,
+        tags: ["HTML 报告", "项目审核", "可复现分析", "数据可视化"],
+        createdAt: now - DAY,
+        updatedAt: now - 6 * MINUTE,
+        favorite: false,
+        trashed: false
+      }
+    ];
   }
 
   function loadNotes() {
     try {
       const raw = localStorage.getItem(STORAGE_KEY);
-      if (!raw) return createSeedNotes();
+      const seedNotes = createSeedNotes();
+      if (!raw) return seedNotes;
       const parsed = JSON.parse(raw);
-      if (!Array.isArray(parsed)) return createSeedNotes();
-      return parsed.map(normalizeNote);
+      if (!Array.isArray(parsed)) return seedNotes;
+      const storedNotes = parsed.map(normalizeNote);
+      if (localStorage.getItem(SEED_VERSION_KEY) !== SEED_VERSION) {
+        const existingIds = new Set(storedNotes.map(note => note.id));
+        storedNotes.push(...seedNotes.filter(note => !existingIds.has(note.id)));
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(storedNotes));
+        localStorage.setItem(SEED_VERSION_KEY, SEED_VERSION);
+      }
+      return storedNotes;
     } catch {
       return createSeedNotes();
     }
@@ -306,6 +449,9 @@
     try {
       if (!localStorage.getItem(STORAGE_KEY)) {
         localStorage.setItem(STORAGE_KEY, JSON.stringify(notes));
+      }
+      if (!localStorage.getItem(SEED_VERSION_KEY)) {
+        localStorage.setItem(SEED_VERSION_KEY, SEED_VERSION);
       }
     } catch {
       // The application can continue in memory if local storage is unavailable.
